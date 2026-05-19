@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV STUDIO PRO - Professional Resume Builder</title>
+    
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="builder.css" >
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+</head>
+<body>
+   
+
+
+<!-- HEADER SECTION with Language Switcher & Navigation -->
+<div class="header">
+    <div class="header-top">
+        <h1><i class="fas fa-robot"></i> <span data-i18n="appName">CV STUDIO PRO</span></h1>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <div class="language-switcher">
+                <button class="lang-btn active" onclick="switchLanguage('en')">English</button>
+                <button class="lang-btn" onclick="switchLanguage('hi')">हिन्दी</button>
+            </div>
+            <div class="nav-buttons" style="display: flex; gap: 10px;">
+                <a href="index.html" class="btn btn-outline btn-sm">
+                    <i class="fas fa-home"></i> <span data-i18n="home">Home</span>
+                </a>
+                <a href="dashboard.html" class="btn btn-primary btn-sm">
+                    <i class="fas fa-tachometer-alt"></i> <span data-i18n="dashboard">Dashboard</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <p data-i18n="appTagline">Create your professional CV with AI-powered tools</p>
+</div>
+
+
+
+
+        <!-- MAIN GRID - ALL CARDS -->
+        <div class="grid">
+            
+            <!-- ==================================== -->
+            <!-- PERSONAL DETAILS CARD -->
+            <!-- ==================================== -->
+            <div class="card">
+                <h2><i class="fas fa-user"></i> <span data-i18n="personalDetails">Personal Details</span></h2>
+                
+                <div class="form-group">
+                    <label data-i18n="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" value="Shiva Soam">
+                </div>
+                
+                <div class="form-group">
+                    <label data-i18n="jobTitle">Job Title</label>
+                    <input type="text" id="jobTitle" placeholder="Enter your job title" value="Web Developer">
+                </div>
+                
+                <div class="form-group">
+                    <label data-i18n="email">Email Id</label>
+                    <input type="email" id="email" placeholder="Enter your email id" value="shiva@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label data-i18n="phone">Phone</label>
+                    <input type="tel" id="phone" placeholder="Enter your Mobile Number" value="07500447434">
+                </div>
+                
+                <div class="form-group">
+                    <label data-i18n="location">Location</label>
+                    <input type="text" id="location" placeholder="Enter your current Location" value="Meerut">
+                </div>
+            </div>
+            
+            <!-- ==================================== -->
+            <!-- PROFESSIONAL SUMMARY CARD -->
+            <!-- ==================================== -->
+            <div class="card">
+                <h2><i class="fas fa-pen"></i> <span data-i18n="professionalSummary">Professional Summary</span></h2>
+                
+                <div class="form-group">
+                    <textarea id="summary" rows="6">Enthusiastic Web Developer with strong foundation in computer science. Quick learner with excellent communication skills and passion for technology. Eager to contribute to team projects and gain practical experience.</textarea>
+                </div>
+                
+                <small class="hint">
+                    <i class="fas fa-lightbulb"></i> <span data-i18n="aiTip">Use AI Generator below for better results</span>
+                </small>
+            </div>
+            
+            <!-- ==================================== -->
+            <!-- EDUCATION CARD -->
+            <!-- ==================================== -->
+            <div class="card">
+                <h2><i class="fas fa-graduation-cap"></i> <span data-i18n="education">Education</span></h2>
+                
+                <div class="form-group">
+                    <label data-i18n="degree">Degree</label>
+                    <input type="text" id="degree" placeholder="Enter your degree" value="BCS Computer Science">
+                </div>
+                
+                <div class="form-group">
+                    <label data-i18n="university">University</label>
+                    <input type="text" id="university" placeholder="Enter university name" value="Delhi University">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="year">Year</label>
+                        <input type="text" id="year" placeholder="Graduation year" value="2020">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="grade">Grade/CGPA</label>
+                        <input type="text" id="grade" placeholder="Enter grade" value="8.5 CGPA">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label data-i18n="school">School (Optional)</label>
+                    <input type="text" id="school" placeholder="Enter school name" value="Salawa Inter College">
+                </div>
+            </div>
+            
+            <!-- ==================================== -->
+            <!-- SKILLS CARD -->
+            <!-- ==================================== -->
+            <div class="card">
+                <h2><i class="fas fa-code"></i> <span data-i18n="skills">Skills</span></h2>
+                
+                <div class="skills-container" id="skillsContainer">
+                    <!-- Skills will be added here dynamically -->
+                </div>
+                
+                <div class="skill-input-group">
+                    <input type="text" id="newSkill" placeholder="Add new skill (e.g. JavaScript)">
+                    <select id="skillLevel">
+                        <option value="65">65%</option>
+                        <option value="70">70%</option>
+                        <option value="75" selected>75%</option>
+                        <option value="80">80%</option>
+                        <option value="85">85%</option>
+                        <option value="90">90%</option>
+                        <option value="95">95%</option>
+                    </select>
+                    <button class="btn" onclick="addSkill()">
+                        <i class="fas fa-plus"></i> <span data-i18n="add">Add</span>
+                    </button>
+                </div>
+                
+                <div class="skill-actions">
+                    <button class="btn-small" onclick="addMultipleSkills()">
+                        <i class="fas fa-layer-group"></i> <span data-i18n="bulkAdd">Bulk Add</span>
+                    </button>
+                    <button class="btn-small" onclick="resetSkills()">
+                        <i class="fas fa-undo"></i> <span data-i18n="reset">Reset</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- ==================================== -->
+            <!-- EXPERIENCE CARD -->
+            <!-- ==================================== -->
+            <div class="card">
+                <h2><i class="fas fa-briefcase"></i> <span data-i18n="experience">Work Experience</span></h2>
+                
+                <div id="experienceContainer">
+                    <!-- Experiences will be added here dynamically -->
+                </div>
+                
+                <button class="btn btn-secondary" onclick="addExperience()">
+                    <i class="fas fa-plus-circle"></i> <span data-i18n="addExperience">+ Add Experience</span>
+                </button>
+            </div>
+
+
+
+<!-- ========== AFTER EXPERIENCE CARD (Line ~195) ========== -->
+            <!-- ==================================== -->
+            <!-- SOCIAL LINKS CARD - ADD HERE -->
+            <!-- ==================================== -->
+            <div class="card">
+                <h2><i class="fas fa-share-alt"></i> <span data-i18n="socialLinks">Social Links</span></h2>
+                
+                <div class="form-group">
+                    <label><i class="fab fa-linkedin"></i> LinkedIn</label>
+                    <input type="url" id="linkedin" placeholder="https://linkedin.com/in/username">
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fab fa-github"></i> GitHub</label>
+                    <input type="url" id="github" placeholder="https://github.com/username">
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fab fa-twitter"></i> Twitter</label>
+                    <input type="url" id="twitter" placeholder="https://twitter.com/username">
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-globe"></i> Portfolio Website</label>
+                    <input type="url" id="website" placeholder="https://yourportfolio.com">
+                </div>
+            </div>
+
+
+
+
+
+
+            
+            <!-- ==================================== -->
+            <!-- SKILL STRENGTH CARD -->
+            <!-- ==================================== -->
+            <div class="card">
+                <h2><i class="fas fa-chart-bar"></i> <span data-i18n="skillStrength">Skill Strength</span></h2>
+                
+                <div id="skillStrengthContainer">
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span id="skill1Name">JavaScript</span>
+                            <span id="skill1Percent">85%</span>
+                        </div>
+                        <div class="bar">
+                            <div class="fill" id="skill1Fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span id="skill2Name">React</span>
+                            <span id="skill2Percent">75%</span>
+                        </div>
+                        <div class="bar">
+                            <div class="fill" id="skill2Fill" style="width: 75%"></div>
+                        </div>
+
+
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span id="skill3Name">SQL</span>
+                            <span id="skill3Percent">70%</span>
+                        </div>
+                        <div class="bar">
+                            <div class="fill" id="skill3Fill" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span id="skill4Name">Node.js</span>
+                            <span id="skill4Percent">80%</span>
+                        </div>
+                        <div class="bar">
+                            <div class="fill" id="skill4Fill" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ==================================== -->
+            <!-- AI POWERED TOOLS CARD -->
+            <!-- ==================================== -->
+            <div class="card">
+                <h2><i class="fas fa-robot"></i> <span data-i18n="aiTools">AI Powered Tools</span></h2>
+                
+                <!-- ATS Score Meter -->
+                <div class="ats-score">
+                    <div class="score-circle" id="atsScore">75%</div>
+                    <h3 data-i18n="resumeScore">Resume Score Meter</h3>
+                    <div class="missing-keywords" id="missingKeywords">
+                        <span data-i18n="missingKeywords">Missing Keywords</span>: <span class="keyword">Python</span>, <span class="keyword">React</span>
+                    </div>
+                </div>
+
+                
+                <!-- AI Summary Generator -->
+                <h3><i class="fas fa-magic"></i> <span data-i18n="aiSummary">AI Summary Generator</span></h3>
+                
+                <div class="form-group">
+                    <label data-i18n="enterJobTitle">Enter job title</label>
+                    <input type="text" id="aiJobTitle" placeholder="e.g. Software Engineer" value="Web Developer">
+                </div>
+                
+                <button class="btn" onclick="generateSummary()">
+                    <i class="fas fa-generate"></i> <span data-i18n="generate">Generate Summary</span>
+                </button>
+                
+                <div class="form-group" style="margin-top: 15px;">
+                    <label data-i18n="generatedSummary">AI-generated summary</label>
+                    <textarea id="aiSummary" rows="4" placeholder="Your AI-generated summary will appear here..."></textarea>
+                </div>
+            </div>
+
+
+
+<!-- ========== AFTER AI POWERED TOOLS CARD (Line ~270) ========== -->
+            <!-- ==================================== -->
+            <!-- CERTIFICATIONS CARD - ADD HERE -->
+            <!-- ==================================== -->
+            <div class="card">
+                <h2><i class="fas fa-certificate"></i> <span data-i18n="certifications">Certifications</span></h2>
+                
+                <div id="certificationsContainer">
+                    <!-- Certifications will be added here dynamically -->
+                </div>
+                
+                <button class="btn btn-secondary" onclick="addCertification()">
+                    <i class="fas fa-plus-circle"></i> <span data-i18n="addCertification">+ Add Certification</span>
+                </button>
+            </div>
+
+
+
+
+            
+            <!-- ==================================== -->
+            <!-- TEMPLATE & THEME CARD -->
+            <!-- ==================================== -->
+            <div class="card">
+                <h2><i class="fas fa-palette"></i> <span data-i18n="templateTheme">Template & Theme</span></h2>
+                
+                <!-- Template Switcher -->
+                <div class="template-switcher">
+                    <button class="template-btn active" onclick="switchTemplate('modern')"><span data-i18n="modern">Modern</span></button>
+                    <button class="template-btn" onclick="switchTemplate('classic')"><span data-i18n="classic">Classic</span></button>
+                    <button class="template-btn" onclick="switchTemplate('minimal')"><span data-i18n="minimal">Minimal</span></button>
+                    <button class="template-btn" onclick="switchTemplate('professional')"><span data-i18n="professional">Professional</span></button>
+                    <button class="template-btn" onclick="switchTemplate('executive')"><span data-i18n="executive">Executive</span></button>
+                </div>
+                
+                <!-- Template Preview -->
+                <div class="preview-header" id="templatePreview">
+                    <div class="preview-name" id="previewName">Shiva Soam</div>
+                    <div class="preview-title" id="previewJobTitle">Web Developer</div>
+                </div>
+            </div>
+            
+
+
+<!-- ========== AFTER TEMPLATE & THEME CARD (Line ~300) ========== -->
+            <!-- ==================================== -->
+            <!-- LANGUAGES CARD - ADD HERE -->
+            <!-- ==================================== -->
+            <div class="card">
+                <h2><i class="fas fa-language"></i> <span data-i18n="languages">Languages</span></h2>
+                
+                <div id="languagesContainer">
+                    <!-- Languages will be added here dynamically -->
+                </div>
+                
+                <button class="btn btn-secondary" onclick="addLanguage()">
+                    <i class="fas fa-plus-circle"></i> <span data-i18n="addLanguage">+ Add Language</span>
+                </button>
+            </div>
+
+
+
+
+
+
+            <!-- ==================================== -->
+            <!-- PORTFOLIO GENERATOR CARD -->
+            <!-- ==================================== -->
+            <div class="card">
+                <h2><i class="fas fa-images"></i> <span data-i18n="portfolio">Portfolio Generator</span></h2>
+                
+                <!-- Photo Upload -->
+                <div class="photo-upload" onclick="document.getElementById('photoInput').click()" id="photoUploadArea">
+                    <img id="photoPreview" src="https://via.placeholder.com/150" alt="Profile Photo">
+                    <p data-i18n="clickToUpload">Click to Upload Photo</p>
+                    <small data-i18n="photoHint">PNG or JPG, max 2MB</small>
+                </div>
+                
+                <input type="file" id="photoInput" accept="image/png, image/jpeg" style="display: none;" onchange="previewPhoto(this)">
+                
+                <button class="btn" style="width: 100%; margin-top: 15px;" onclick="generatePortfolio()">
+                    <i class="fas fa-globe"></i> <span data-i18n="generatePortfolio">Generate Portfolio Website</span>
+                </button>
+                
+                <small style="display: block; text-align: center; margin-top: 10px; color: #666;">
+                    <i class="fas fa-info-circle"></i> <span data-i18n="atsHint">ATS-friendly sections: fill with relevant keywords for better score</span>
+                </small>
+            </div>
+
+
+<!-- ========== AFTER PORTFOLIO GENERATOR CARD (Line ~330) ========== -->
+            <!-- ==================================== -->
+            <!-- ACHIEVEMENTS CARD - ADD HERE -->
+            <!-- ==================================== -->
+            <div class="card">
+                <h2><i class="fas fa-trophy"></i> <span data-i18n="achievements">Achievements</span></h2>
+                
+                <div id="achievementsContainer">
+                    <!-- Achievements will be added here dynamically -->
+                </div>
+                
+                <button class="btn btn-secondary" onclick="addAchievement()">
+                    <i class="fas fa-plus-circle"></i> <span data-i18n="addAchievement">+ Add Achievement</span>
+                </button>
+            </div>
+
+
+
+
+
+
+            
+            <!-- ==================================== -->
+            <!-- DOCUMENT ACTIONS CARD -->
+            <!-- ==================================== -->
+            <div class="card">
+                <h3><i class="fas fa-file"></i> <span data-i18n="documentActions">Document Actions</span></h3>
+                
+                <div class="document-actions">
+                    <button onclick="createResume()">
+                        <i class="fas fa-file-alt"></i> <span data-i18n="createResume">Create Resume</span>
+                    </button>
+                    <button onclick="createCV()">
+                        <i class="fas fa-file-pdf"></i> <span data-i18n="createCV">Create CV</span>
+                    </button>
+                    <button onclick="createPortfolio()">
+                        <i class="fas fa-images"></i> <span data-i18n="createPortfolio">Create Portfolio</span>
+                    </button>
+                    <button onclick="downloadPDF()">
+                        <i class="fas fa-download"></i> <span data-i18n="downloadPDF">Download PDF</span>
+                    </button>
+                    <button onclick="printDocument()">
+                        <i class="fas fa-print"></i> <span data-i18n="print">Print</span>
+                    </button>
+                    <button onclick="saveData()">
+                        <i class="fas fa-save"></i> <span data-i18n="save">Save</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==================================== -->
+<!-- LIVE PREVIEW SECTION - FIXED VERSION -->
+<!-- ==================================== -->
+<div class="preview-section" id="previewSection">
+    <h2><i class="fas fa-eye"></i> <span data-i18n="livePreview">Live Preview</span></h2>
+    
+    <!-- Personal Info -->
+    <div class="preview-header" id="previewHeader">
+        <div class="preview-name" id="previewName">Shiva Soam</div>
+        <div class="preview-title" id="previewJobTitle">Web Developer</div>
+    </div>
+    
+    <!-- Contact Info -->
+    <div class="preview-contact" id="previewContact">
+        <span><i class="fas fa-envelope"></i> <span id="previewEmail">shiva@email.com</span></span>
+        <span><i class="fas fa-phone"></i> <span id="previewPhone">07500447434</span></span>
+        <span><i class="fas fa-map-marker-alt"></i> <span id="previewLocation">Meerut</span></span>
+    </div>
+    
+    <!-- Professional Summary -->
+    <div class="preview-item">
+        <h3 data-i18n="professionalSummary">Professional Summary</h3>
+        <div id="previewSummary">Enthusiastic Web Developer with strong foundation in computer science...</div>
+    </div>
+    
+    <!-- Education -->
+    <div class="preview-item">
+        <h3 data-i18n="education">Education</h3>
+        <div id="previewEducation">BCA - Delhi University (2020) | 8.5 CGPA</div>
+    </div>
+    
+    <!-- Skills -->
+    <div class="preview-item">
+        <h3 data-i18n="skills">Skills</h3>
+        <div class="preview-skills" id="previewSkills"></div>
+    </div>
+    
+    <!-- Experience -->
+    <div class="preview-item">
+        <h3 data-i18n="experience">Experience</h3>
+        <div id="previewExperience"></div>
+    </div>
+    
+    <!-- Social Links -->
+    <div class="preview-item">
+        <h3 data-i18n="socialLinks">Social Links</h3>
+        <div id="previewSocial"></div>
+    </div>
+    
+    <!-- Projects -->
+    <div class="preview-item">
+        <h3 data-i18n="projects">Projects</h3>
+        <div id="previewProjects"></div>
+    </div>
+    
+    <!-- Certifications -->
+    <div class="preview-item">
+        <h3 data-i18n="certifications">Certifications</h3>
+        <div id="previewCertifications"></div>
+    </div>
+    
+    <!-- Languages -->
+    <div class="preview-item">
+        <h3 data-i18n="languages">Languages</h3>
+        <div id="previewLanguages"></div>
+    </div>
+    
+    <!-- Achievements -->
+    <div class="preview-item">
+        <h3 data-i18n="achievements">Achievements</h3>
+        <div id="previewAchievements"></div>
+    </div>
+    
+    <div class="preview-footer">
+        <small><span data-i18n="lastUpdated">Last updated</span>: <span id="lastUpdated">Just now</span></small>
+    </div>
+</div>
+
+    <!-- JavaScript Link -->
+    <script src="builder.js"></script>
+</body>
+</html>

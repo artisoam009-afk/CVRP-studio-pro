@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Me CV Studio - AI Powered Resume Builder</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css"/>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> 
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            <i class="fas fa-file-alt"></i>
+            <span>My CV Studio Pro</span>
+        </div>
+         <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#templates">Templates</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#about" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">About</a>
+            <a href="#contact" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a>
+        
+            <a href="login.html" class="login-btn">Sign In</a>
+            <a href="builder.html" class="nav-btn btn" onclick="if (!AppState.isLoggedIn) {event.preventDefault();Auth.showLoginModal();}">Build CV & Resume →</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Create Your <span class="highlight">Professional Resume</span> in Minutes</h1>
+                <p>AI-powered resume builder that helps you land your dream job. Choose from professional templates, get smart suggestions, and stand out from the crowd.</p>
+                <div class="hero-buttons">
+                    <a href="builder.html" class="btn btn-primary">
+                        <i class="fas fa-magic"></i> Build Your Resume
+                    </a>
+                    <a href="#features" class="btn btn-secondary">
+                        <i class="fas fa-play"></i> See How It Works
+                    </a>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Resumes Created</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4.8★</div>
+                        <div class="stat-label">User Rating</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Interview Rate</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://via.placeholder.com/600x400/667eea/ffffff?text=Resume+Preview" alt="Resume Preview">
+                <div class="floating-card card-1">
+                    <i class="fas fa-check-circle" style="color: #27ae60;"></i>
+                    <span>ATS Friendly</span>
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fas fa-star" style="color: #f1c40f;"></i>
+                    <span>Top Rated</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>Why Choose My CV Studio Pro?</h2>
+            <p>Powerful features to create resumes that get you hired</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>AI-Powered Suggestions</h3>
+                <p>Get smart recommendations for skills, keywords, and content to make your resume ATS-friendly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3>Professional Templates</h3>
+                <p>Choose from modern, classic, and minimal templates designed by experts.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3>Live Preview</h3>
+                <p>See changes in real-time as you build your resume. No surprises!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Resume Rating</h3>
+                <p>Get instant feedback on your resume quality with our rating system.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-file-pdf"></i>
+                </div>
+                <h3>Multiple Formats</h3>
+                <p>Download your resume as PDF, DOCX, or print directly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h3>Cloud Storage</h3>
+                <p>Save your resumes online and access them anywhere.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates Section -->
+    <section class="templates" id="templates">
+        <div class="section-header">
+            <h2>Professional Templates</h2>
+            <p>Choose from our collection of expertly designed templates</p>
+        </div>
+        <div class="templates-grid">
+
+            <div class="template-card">
+                <div class="template-preview modern"></div>
+                <div class="template-info">
+                    <h3>Modern Template</h3>
+                    <p>Clean, contemporary design with a professional touch</p>
+                    <button class="template-btn" onclick="window.location.href='secureform.html?template=modern'">
+                        Use Template
+                    </button>
+                </div>
+            </div>
+            <div class="template-card">
+                <div class="template-preview classic"></div>
+                <div class="template-info">
+                    <h3>Classic Template</h3>
+                    <p>Traditional layout preferred by corporate recruiters</p>
+                    <button class="template-btn" onclick="window.location.href='secureform.html?template=classic'">
+                        Use Template
+                    </button>
+                </div>
+            </div>
+            <div class="template-card">
+                <div class="template-preview minimal"></div>
+                <div class="template-info">
+                    <h3>Minimal Template</h3>
+                    <p>Simple, elegant design that focuses on content</p>
+                    <button class="template-btn" onclick="window.location.href='secureform.html?template=minimal'">
+                        Use Template
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="section-header">
+            <h2>How It Works</h2>
+            <p>Create your professional resume in three simple steps</p>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Choose Template</h3>
+                <p>Select from our collection of professional templates that match your style</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Add Your Details</h3>
+                <p>Fill in your information with our easy-to-use form and AI suggestions</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Download & Apply</h3>
+                <p>Download your professional resume and start applying for jobs</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="section-header">
+            <h2>Simple Pricing</h2>
+            <p>Choose the plan that fits your needs</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <h3>Free</h3>
+                    <div class="price">$0<span>/month</span></div>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Basic Templates</li>
+                    <li><i class="fas fa-check"></i> 1 Resume</li>
+                    <li><i class="fas fa-check"></i> PDF Download</li>
+                    <li><i class="fas fa-times"></i> AI Suggestions</li>
+                    <li><i class="fas fa-times"></i> ATS Optimization</li>
+                </ul>
+                <button class="pricing-btn">Get Started</button>
+            </div>
+            <div class="pricing-card popular">
+                <div class="popular-badge">POPULAR</div>
+                <div class="pricing-header">
+                    <h3>Pro</h3>
+                    <div class="price">$9.99<span>/month</span></div>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> All Templates</li>
+                    <li><i class="fas fa-check"></i> Unlimited Resumes</li>
+                    <li><i class="fas fa-check"></i> All Formats</li>
+                    <li><i class="fas fa-check"></i> AI Suggestions</li>
+                    <li><i class="fas fa-check"></i> ATS Optimization</li>
+                </ul>
+                <button class="pricing-btn">Start Free Trial</button>
+            </div>
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <h3>Premium</h3>
+                    <div class="price">$19.99<span>/month</span></div>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Everything in Pro</li>
+                    <li><i class="fas fa-check"></i> Cover Letters</li>
+                    <li><i class="fas fa-check"></i> LinkedIn Optimization</li>
+                    <li><i class="fas fa-check"></i> Priority Support</li>
+                    <li><i class="fas fa-check"></i> Interview Tips</li>
+                </ul>
+                <button class="pricing-btn">Get Premium</button>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+<!-- About Section -->
+<section class="about-section" id="about">
+    <div class="section-header">
+        <h2>About My CV Studio Pro</h2>
+        <p>Empowering professionals to create standout resumes since 2020</p>
+    </div>
+    <div class="about-content">
+        <div class="about-image">
+            <div class="about-image-placeholder">
+                <i class="fas fa-building"></i>
+            </div>
+        </div>
+        <div class="about-text">
+            <h3>We're on a mission to help you land your dream job</h3>
+            <p>My CV Studio Pro was founded by a team of HR professionals and software engineers who understood the struggle of creating the perfect resume. We've combined industry expertise with cutting-edge AI technology to build a platform that helps job seekers stand out.</p>
+            <p>Our AI-powered system analyzes millions of successful resumes to provide smart suggestions, while our ATS-friendly templates ensure your application gets past automated screening systems.</p>
+            <div class="about-stats">
+                <div class="about-stat">
+                    <div class="about-stat-number">50K+</div>
+                    <div class="about-stat-label">Happy Users</div>
+                </div>
+                <div class="about-stat">
+                    <div class="about-stat-number">95%</div>
+                    <div class="about-stat-label">Success Rate</div>
+                </div>
+                <div class="about-stat">
+                    <div class="about-stat-number">100+</div>
+                    <div class="about-stat-label">Templates</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+    <div class="section-header">
+        <h2>Get In Touch</h2>
+        <p>Have questions? We'd love to hear from you</p>
+    </div>
+    <div class="contact-container">
+        <div class="contact-info">
+            <div class="contact-info-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <h4>Email Us</h4>
+                    <p>support@mycvstudio.com</p>
+                </div>
+            </div>
+            <div class="contact-info-item">
+                <i class="fas fa-phone-alt"></i>
+                <div>
+                    <h4>Call Us</h4>
+                    <p>+1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="contact-info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <h4>Visit Us</h4>
+                    <p>San Francisco, CA 94105</p>
+                </div>
+            </div>
+            <div class="contact-social">
+                <h4>Follow Us</h4>
+                <div class="contact-social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="contact-form">
+            <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email Address</label>
+                        <input type="email" id="contactEmail" placeholder="Enter your email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" placeholder="What's this about?" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" placeholder="Tell us more..." required></textarea>
+                </div>
+                <button type="submit" class="contact-submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="section-header">
+            <h2>What Our Users Say</h2>
+            <p>Join thousands of satisfied users who landed their dream jobs</p>
+        </div>
+        <div class="testimonials-slider">
+            <div class="testimonial-card">
+                <div class="testimonial-image">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <p class="testimonial-text">"My CV Studio Pro helped me create a professional resume in minutes. Within two weeks, I got three interview calls and landed my dream job!"</p>
+                <div class="testimonial-author">Sarah Johnson</div>
+                <div class="testimonial-position">Software Engineer at Google</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Ready to Build Your Professional Resume?</h2>
+        <p>Join 50,000+ professionals who've created winning resumes with Me CV Studio Pro</p>
+        <div class="cta-buttons">
+            <a href="builder.html" class="cta-btn cta-btn-primary">
+                <i class="fas fa-magic"></i> Build Your Resume Now
+            </a>
+            <a href="#features" class="cta-btn cta-btn-secondary">
+                <i class="fas fa-info-circle"></i> Learn More
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>My CV Studio Pro</h3>
+                <p>Create professional, ATS-friendly resumes with our AI-powered builder. Land your dream job today!</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#templates">Templates</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#Sign In">Sign In </a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Resume Tips</a></li>
+                    <li><a href="#">Interview Guide</a></li>
+                    <li><a href="#">Career Advice</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-envelope"></i> <a href="mail to:support@mystudio.com">supper@mystudio.com</a></li>
+                    <li><i class="fas fa-phone"></i><a href="tel: +1 (555) 123-4567">+(555) 123-4567 </a></li>
+                    <li><i class="fas fa-map-marker-alt"></i> San Francisco, CA</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 My CV Studio Pro. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    
+
+<script src="index.js"></script>
+</body>
+</html>

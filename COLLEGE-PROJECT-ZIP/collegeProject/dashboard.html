@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisom | CV Studio Pro Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">✨</span>
+                    <span class="logo-text">CV Studio<span class="pro-badge">PRO</span></span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">◀</button>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar" id="userAvatar">AS</div>
+                <div class="user-info">
+                    <div class="user-name" id="displayName">Arti Soam</div>
+                    <div class="user-email" id="displayEmail">artisom009@gmail.com</div>
+                </div>
+                <div class="user-status"></div>
+            </div>
+
+            <nav class="nav-menu" id="navMenu">
+                <div class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" data-page="resumes">
+                    <span class="nav-icon">📄</span>
+                    <span>CV & Resume</span>
+                </div>
+                <div class="nav-item" data-page="analytics">
+                    <span class="nav-icon">📈</span>
+                    <span>Analytics</span>
+                    <span class="nav-badge">New</span>
+                </div>
+                <div class="nav-item" data-page="calendar">
+                    <span class="nav-icon">📅</span>
+                    <span>Calendar</span>
+                </div>
+                <div class="nav-item" data-page="messages">
+                    <span class="nav-icon">💬</span>
+                    <span>Messages</span>
+                    <span class="nav-badge">3</span>
+                </div>
+                <div class="nav-item" data-page="reports">
+                    <span class="nav-icon">📊</span>
+                    <span>Reports</span>
+                </div>
+                <div class="nav-item" data-page="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Settings</span>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <span>🚪</span>
+                    <span>Logout</span>
+                    <a href="index.html"></a>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Dynamic Content Will Load Here -->
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
